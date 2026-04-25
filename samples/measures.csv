@@ -1,0 +1,13 @@
+name,dax,format,folder,description
+Total Revenue,SUM(Sales[Amount]),"$#,0",Revenue,Sum of all sale amounts across the active filter context.
+Revenue YoY %,"DIVIDE([Total Revenue]-[Revenue PY],[Revenue PY])",0.0%,Revenue,Year-over-year revenue growth as a percentage of prior year.
+Revenue PY,"CALCULATE([Total Revenue],SAMEPERIODLASTYEAR(Dim_Date[Date]))","$#,0",Revenue,Total revenue for the same period in the prior year.
+Active Customers,DISTINCTCOUNT(Sales[CustomerID]),"#,0",Customers,Distinct count of customers with at least one purchase in the period.
+Avg Order Value,DIVIDE([Total Revenue],[Order Count]),"$#,0.00",Revenue,Average value of each order (revenue divided by order count).
+Order Count,DISTINCTCOUNT(Sales[OrderID]),"#,0",Orders,Number of distinct orders in the period.
+Units Sold,SUM(Sales[Quantity]),"#,0",Orders,Total units sold across all orders.
+Margin %,"DIVIDE([Total Margin],[Total Revenue])",0.0%,Profitability,Gross margin as a percentage of total revenue.
+Total Margin,"SUMX(Sales,Sales[Amount]-Sales[Cost])","$#,0",Profitability,Total gross margin (revenue minus cost) across all sales.
+Top Product Revenue,"CALCULATE([Total Revenue],TOPN(1,VALUES(Dim_Product[ProductName]),[Total Revenue]))","$#,0",Revenue,Revenue contribution from the single top-selling product.
+% New Customers,"DIVIDE([New Customer Count],[Active Customers])",0.0%,Customers,Share of active customers who are first-time buyers.
+New Customer Count,"CALCULATE([Active Customers],FILTER(Dim_Customer,Dim_Customer[FirstOrderDate]>=MIN(Dim_Date[Date])))","#,0",Customers,Customers whose first order falls within the active date filter.
