@@ -1,0 +1,5 @@
+# Tell GitHub Linguist to treat the samples folder as source code
+# (default Linguist rules treat samples/, examples/, docs/, documentation/ as Documentation)
+samples/** linguist-documentation=false
+samples/**.py linguist-detectable=true
+samples/**.py linguist-language=Python
